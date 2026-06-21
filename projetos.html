@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus Projetos - Portifolio</title>
+
+    <style>
+        /* ===== RESET BÁSICO ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        h1, h2, p {
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== PALETA E FONTES =====
+           Mesmo estilo terminal/editor de código das outras páginas,
+           pra manter consistência visual. */
+        body {
+            margin: 0;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 1.25rem 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #c9d1d9;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.2s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #3fb950;
+            transition: width 0.25s ease;
+        }
+
+        nav a:hover {
+            color: #3fb950;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Marca o link da página atual com sublinhado fixo */
+        nav a.ativo::after {
+            width: 100%;
+        }
+
+        /* ===== CONTEÚDO PRINCIPAL ===== */
+        main {
+            padding: 4rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pagina-eyebrow {
+            color: #3fb950;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .pagina-eyebrow::before {
+            content: "> ";
+        }
+
+        main h1 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            color: #f0f6fc;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* ===== GRID DE PROJETOS ===== */
+        .projetos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .projeto-card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .projeto-card:hover {
+            border-color: #3fb950;
+            transform: translateY(-4px);
+        }
+
+        .projeto-imagem {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .projeto-conteudo {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .projeto-conteudo h2 {
+            color: #f0f6fc;
+            font-size: 1.2rem;
+        }
+
+        .projeto-conteudo p {
+            color: #8b949e;
+            font-size: 0.95rem;
+        }
+
+        .projeto-tecnologias {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.25rem;
+        }
+
+        .tag {
+            font-family: "Courier New", monospace;
+            font-size: 0.78rem;
+            color: #3fb950;
+            background-color: rgba(63, 185, 80, 0.1);
+            border: 1px solid rgba(63, 185, 80, 0.4);
+            border-radius: 4px;
+            padding: 0.2rem 0.55rem;
+        }
+
+        .projeto-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+
+        .projeto-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .projeto-links a:hover {
+            border-color: #3fb950;
+            color: #3fb950;
+        }
+
+        /* Indica visualmente quando não há link disponível ainda */
+        .sem-link {
+            font-size: 0.85rem;
+            color: #6e7681;
+            font-style: italic;
+            padding: 0.5rem 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            background-color: #161b22;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 600px) {
+            nav {
+                gap: 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Pagina Inicial</a>
+            <a href="sobre.html">Sobre Mim</a>
+            <a href="contato.html">contato</a>
+            <a href="projetos.html" class="ativo">Meus Projetos</a>
+        </nav>
+    </header>
+
+    <main>
+        <p class="pagina-eyebrow">O que eu já construí</p>
+        <h1>Meus Projetos</h1>
+
+        <div class="projetos">
+            <article class="projeto-card">
+                <img class="projeto-imagem" src="/imagens/achafacul.png" alt="Print do projeto AchaFacul" />
+                <div class="projeto-conteudo">
+                    <h2>AchaFacul</h2>
+                    <p>Site que busca faculdades próximas do usuário, ajudando na descoberta de instituições de
+                        ensino na região.</p>
+                    <div class="projeto-tecnologias">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                    <div class="projeto-links">
+                        <a href="https://github.com/Rique-gpt/achafacul" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="projeto-card">
+                <img class="projeto-imagem" src="/imagens/juntaagro.png" alt="Print do projeto JuntaAgro" />
+                <div class="projeto-conteudo">
+                    <h2>JuntaAgro</h2>
+                    <p>Site de cooperativa agrícola pensado para ajudar parceiros agrícolas a se encontrarem e se
+                        conectarem.</p>
+                    <div class="projeto-tecnologias">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Back End</span>
+                    </div>
+                    <p class="sem-link">Repositório ainda não disponível</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>Email: luissilvacontato07@gmail.com</p>
+        <p>Telefone: 51 99741-1735</p>
+    </footer>
+</body>
+
+</html>

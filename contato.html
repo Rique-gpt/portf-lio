@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contato - Portifolio</title>
+
+    <style>
+        /* ===== RESET BÁSICO ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        h1, h2, p {
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== PALETA E FONTES =====
+           Mesmo estilo terminal/editor de código das outras páginas. */
+        body {
+            margin: 0;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 1.25rem 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #c9d1d9;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.2s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #3fb950;
+            transition: width 0.25s ease;
+        }
+
+        nav a:hover {
+            color: #3fb950;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.ativo::after {
+            width: 100%;
+        }
+
+        /* ===== CONTEÚDO PRINCIPAL ===== */
+        main {
+            padding: 4rem 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .pagina-eyebrow {
+            color: #3fb950;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .pagina-eyebrow::before {
+            content: "> ";
+        }
+
+        main h1 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            color: #f0f6fc;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .subtitulo {
+            color: #8b949e;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== LISTA DE CONTATOS ===== */
+        .lista-contato {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contato-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 1.1rem 1.3rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .contato-item:hover {
+            border-color: #3fb950;
+            transform: translateY(-2px);
+        }
+
+        .contato-icone {
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            color: #3fb950;
+            width: 1.5rem;
+            text-align: center;
+        }
+
+        .contato-texto {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .contato-label {
+            font-size: 0.8rem;
+            color: #6e7681;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .contato-valor {
+            font-size: 1rem;
+            color: #f0f6fc;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            background-color: #161b22;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 600px) {
+            nav {
+                gap: 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Pagina Inicial</a>
+            <a href="sobre.html">Sobre Mim</a>
+            <a href="projetos.html">Meus Projetos</a>
+            <a href="contato.html" class="ativo">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <p class="pagina-eyebrow">Vamos conversar</p>
+        <h1>Contato</h1>
+        <p class="subtitulo">Escolha o canal que preferir, vou responder o mais rápido possível.</p>
+
+        <div class="lista-contato">
+            <a class="contato-item" href="mailto:luissilvacontato07@gmail.com">
+                <span class="contato-icone">@</span>
+                <span class="contato-texto">
+                    <span class="contato-label">Email</span>
+                    <span class="contato-valor">luissilvacontato07@gmail.com</span>
+                </span>
+            </a>
+
+            <a class="contato-item" href="tel:+5551997411735">
+                <span class="contato-icone">#</span>
+                <span class="contato-texto">
+                    <span class="contato-label">Telefone</span>
+                    <span class="contato-valor">51 99741-1735</span>
+                </span>
+            </a>
+
+            <a class="contato-item" href="https://wa.me/5551997411735" target="_blank" rel="noopener">
+                <span class="contato-icone">~</span>
+                <span class="contato-texto">
+                    <span class="contato-label">WhatsApp</span>
+                    <span class="contato-valor">Enviar mensagem</span>
+                </span>
+            </a>
+
+            <a class="contato-item" href="https://www.linkedin.com/in/luis-henrique-rosa-453005315/" target="_blank" rel="noopener">
+                <span class="contato-icone">in</span>
+                <span class="contato-texto">
+                    <span class="contato-label">LinkedIn</span>
+                    <span class="contato-valor">Luis Henrique Rosa</span>
+                </span>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Email: luissilvacontato07@gmail.com</p>
+        <p>Telefone: 51 99741-1735</p>
+    </footer>
+</body>
+
+</html>

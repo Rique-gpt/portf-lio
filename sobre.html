@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre Mim - Portifolio</title>
+
+    <style>
+        /* ===== RESET BÁSICO ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        h1, h2, p {
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== PALETA E FONTES =====
+           Mesmo estilo terminal/editor de código do portifolio.html,
+           pra manter consistência visual entre as páginas. */
+        body {
+            margin: 0;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            background-color: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 1.25rem 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #c9d1d9;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.2s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #3fb950;
+            transition: width 0.25s ease;
+        }
+
+        nav a:hover {
+            color: #3fb950;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Marca o link da página atual com sublinhado fixo */
+        nav a.ativo::after {
+            width: 100%;
+        }
+
+        /* ===== CONTEÚDO PRINCIPAL ===== */
+        main {
+            padding: 4rem 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pagina-eyebrow {
+            color: #3fb950;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pagina-eyebrow::before {
+            content: "> ";
+        }
+
+        main h1 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            color: #f0f6fc;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+        }
+
+        .bloco {
+            margin-bottom: 2rem;
+        }
+
+        .bloco h2 {
+            color: #3fb950;
+            font-family: "Courier New", monospace;
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .bloco p {
+            color: #8b949e;
+            font-size: 1rem;
+        }
+
+        .bloco p + p {
+            margin-top: 0.75rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            background-color: #161b22;
+            border-top: 1px solid #30363d;
+            color: #8b949e;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 600px) {
+            nav {
+                gap: 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Pagina Inicial</a>
+            <a href="sobre.html" class="ativo">Sobre Mim</a>
+            <a href="contato.html">contato</a>
+            <a href="portifolio.html#projetos">Meus Projetos</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Sobre Mim</h1>
+
+        <div class="bloco">
+            <h2>Trajetória</h2>
+            <p>Meu interesse por tecnologia começou de forma curiosa, explorando como sistemas e computadores
+                funcionam por trás das telas. Esse interesse foi crescendo até a decisão de cursar Análise e
+                Desenvolvimento de Sistemas no IFsul - Câmpus Gravataí, onde venho construindo uma base mais
+                estruturada em programação, lógica e infraestrutura.</p>
+            <p>Ao longo do curso, fui além da teoria: configurei e administrei servidores próprios, o que me deu
+                uma visão mais prática de como sistemas realmente funcionam em produção, não só em sala de aula.</p>
+        </div>
+
+        <div class="bloco">
+            <h2>Quem eu sou além do código</h2>
+            <p>Sou uma pessoa curiosa por natureza, sempre questionando o porquê das coisas funcionarem como
+                funcionam - seja em tecnologia ou fora dela. Gosto de entender processos a fundo antes de simplesmente
+                aceitá-los, e isso se reflete tanto na forma como estudo quanto na forma como resolvo problemas no
+                dia a dia.</p>
+        </div>
+
+        <div class="bloco">
+            <h2>Onde quero chegar</h2>
+            <p>Estou em busca da minha primeira oportunidade profissional na área de TI, com vontade de aplicar o
+                que venho aprendendo em projetos reais e continuar evoluindo tecnicamente, com foco em construir uma
+                carreira sólida em desenvolvimento de sistemas.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Email: luissilvacontato07@gmail.com</p>
+        <p>Telefone: 51 99741-1735</p>
+    </footer>
+</body>
+
+</html>
